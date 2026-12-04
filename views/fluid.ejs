@@ -4,8 +4,126 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <link rel="stylesheet" href="/stylesheets/style.css">
 </head>
-<body>
-    <img src="images/under2.jpg" style="display: block; margin: auto;" alt="">
+<body class="canvasBody">
+    <canvas id="canvas" class="canvas" width="960" height="540"></canvas>
+
+
+    <script>
+        
+
+        class Ball {
+            constructor(x, y, r) {
+                this.x = x;
+                this.y = y;
+                this.r = r;
+                this.xvel = 0;
+                this.yvel = 0;
+            }
+        }
+
+        function randint(min, max) {
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+        const canvas = document.getElementById("canvas");
+        const ctx = canvas.getContext("2d"); 
+
+        const G = 10
+        const BOUNCE_FACTOR = 0.95
+        let balls = [
+            new Ball(100, 100 ,50),
+            new Ball(200, 100 ,50),
+            new Ball(300, 100 ,50),
+            
+        ];
+
+        balls[0].xvel = 3;
+        balls[1].xvel = -2;
+        balls[2].xvel = 5;
+
+        function init() {
+            // let balls = [b1];
+        }
+
+        function update() {
+            balls.forEach(ball => {
+                ball.yvel = ball.yvel + G;
+                ball.y = ball.y + ball.yvel;
+                ball.x = ball.x + ball.xvel;
+
+                if (ball.y + ball.r > canvas.height) {
+                    ball.y = canvas.height - ball.r;
+                    ball.yvel = ball.yvel * -1 * BOUNCE_FACTOR;
+                }
+                if (ball.x + ball.r > canvas.width) {
+                    ball.x = canvas.width - ball.r;
+                }
+                if (ball.x - ball.r <= 0) {
+                    ball.x = 0 + ball.r;
+                }
+
+                for (let i = 0; i < balls.length; i++) {
+                    for (let j = i + 1; j < balls.length; j++) {
+                        const a = balls[i];
+                        const b = balls[j];
+
+                        const dx = b.x - a.x;
+                        const dy = b.y - a.y;
+                        const distance = Math.sqrt(dx**2 + dy**2)
+
+                        
+
+                        if (distance <= a.r + b.r) {
+
+                            const overlap = a.r + b.r - distance
+
+                            const directionX = dx / distance;
+                            const directionY = dy / distance;
+
+                            const correction = overlap / 2;
+
+                            a.x -= directionX * correction;
+                            a.y -= directionY * correction;
+
+                            b.x += directionX * correction;
+                            b.y += directionY * correction;
+                        }
+                    }
+                }
+            });
+            
+        }
+
+        function draw() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            balls.forEach(ball => {
+                ctx.beginPath();
+                ctx.arc(ball.x, ball.y, ball.r, 0, 2 * Math.PI);
+                ctx.stroke();
+                console.log(ball.x, ball.y);
+            });
+            
+
+        }
+
+        function loop() {
+            init();
+            update();
+            draw();
+
+            requestAnimationFrame(loop);
+        }
+        loop()
+
+        
+        // for (i = 0; i < 10; i++) {
+        //     x = randint(50, 910);
+        //     y = randint(50, 490);
+
+        //     
+        // }
+    </script>
 </body>
 </html>

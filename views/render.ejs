@@ -4,8 +4,105 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <link rel="stylesheet" href="/stylesheets/style.css">
 </head>
 <body>
-    <img src="images/under2.jpg" style="display: block; margin: auto;" alt="">
+    <canvas class="canvas" ></canvas>
+
+    <script>
+        const canvas = document.querySelector("canvas");
+        const ctx = canvas.getContext("2d");
+
+        canvas.width = 400;
+        canvas.height = 400;
+        console.log("hi")
+
+        class Vector3 {
+            constructor(x, y, z) {
+                this.x = x;
+                this.y = y;
+                this.z = z;
+            }
+
+            rotateX(angle) {
+                const c = Math.cos(angle);
+                const s = Math.sin(angle);
+
+                return new Vector3(
+                    this.x,
+                    this.y * c - this.z * s,
+                    this.y * s + this.z * c,
+                );
+            }
+
+            rotateY(angle) {
+                const c = Math.cos(angle);
+                const s = Math.sin(angle);
+
+                return new Vector3(
+                    this.x * c + this.z * s,
+                    this.y,
+                    -this.x * s + this.z *c,
+                );
+            }
+
+            rotateZ(angle) {
+                const c = Math.cos(angle);
+                const s = Math.sin(angle);
+
+                return new Vector3(
+                    this.x * c - this.y * s,
+                    this.x * s + this.y * c,
+                    this.z,
+                )
+            }
+        };
+
+        const cubeVertices = [
+            new Vector3(-0.5, -0.5,  0.5), // 0 bottom-left
+            new Vector3( 0.5, -0.5,  0.5), // 1 bottom-right
+            new Vector3( 0.5,  0.5,  0.5), // 2 top-right
+            new Vector3(-0.5,  0.5,  0.5), // 3 top-left
+
+            new Vector3(-0.5, -0.5, -0.5), // 4 bottom-left
+            new Vector3( 0.5, -0.5, -0.5), // 5 bottom-right
+            new Vector3( 0.5,  0.5, -0.5), // 6 top-right
+            new Vector3(-0.5,  0.5, -0.5), // 7 top-left
+        ]
+
+        function project(p) {
+            const x = (p.x + 1) * canvas.width / 2;
+            const y = (1 - p.y) * canvas.height /2;
+            return {x, y}
+        }
+
+        
+
+        
+
+        function drawPoint(x, y) {
+            ctx.beginPath();
+            ctx.arc(x, y, 2, 0, Math.PI *2);
+            ctx.fill();
+        }
+
+        let angle = 0;
+
+        function render() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            angle += 0.02;
+
+            for (const vertex of cubeVertices) {
+                const rotated = vertex.rotateX(angle).rotateY(angle).rotateZ(angle);
+                const {x, y} = project(rotated);
+                drawPoint(x, y);
+            }
+            requestAnimationFrame(render);
+        }
+
+        requestAnimationFrame(render);
+
+    </script>
 </body>
 </html>

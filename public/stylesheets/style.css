@@ -1,5 +1,5 @@
 body {
-  font: 14px "Lucida Grande", Helvetica, Arial, sans-serif;
+  font: 16px "Lucida Grande", Helvetica, Arial, sans-serif;
   margin: 0px;
 }
 
@@ -8,39 +8,30 @@ a {
   margin: 0px;
 }
 
+h1 {
+  margin-bottom: 32px;
+  margin-top: 0px;
+}
+
 .container {
-  width: 100vw;
+  max-width: 1200px;
   height: 100vh;
-  display: flex;
-}
-
-.div1 {
-  width: 25%;
-  height: 100vh;
-}
-
-.div2 {
-  width: 50%;
+  margin: 0 auto;
   background-color: #EEEEEE;
-  height: 100vh;
-}
-
-.div3 {
-  width: 25%;
-  height: 100vh;
+  padding: 32px;
 }
 
 .card-container {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 1rem;
 }
+
 
 .card {
   background-color: #DDDDDD;
-  width: 200px;
-  height: 150px;
-  margin: 10px;
   display: flex;
+  border-radius: 0.75rem;
 }
 
 .card a {
@@ -50,6 +41,7 @@ a {
   justify-content: center;
   align-items: center;
   text-decoration: none;
+  height: 150px;
 }
 
 .card:hover {
@@ -94,3 +86,13 @@ a {
 .swapped {
   outline: 5px solid red;
 }
+
+.canvas {
+  border: 1px solid black;
+  display: block;
+  margin: 0 auto;
+}
+
+/* .canvasBody {
+  background-color: #111111;
+} */
