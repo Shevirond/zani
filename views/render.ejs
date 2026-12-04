@@ -56,6 +56,10 @@
                     this.z,
                 )
             }
+
+            add(v) {
+                return new Vector3(this.x + v.x, this.y + v.y, this.z + v.z);
+            }
         };
 
         const cubeVertices = [
@@ -70,11 +74,33 @@
             new Vector3(-0.5,  0.5, -0.5), // 7 top-left
         ]
 
+        const cubeMesh = [
+            // FRONT
+            0, 1, 2,
+            0, 2, 3,
+            // BACK
+            5, 4, 7,
+            5, 7, 6,
+            // LEFT
+            4, 0, 3,
+            4, 3, 7,
+            // RIGHT
+            1, 5, 6,
+            1, 6, 2,
+            // TOP
+            3, 2, 6,
+            3, 6, 7,
+            // BOTTOM
+            4, 5, 1,
+            4, 1, 0,
+        ];
+
         const fov = 90 * Math.PI / 180;
         const focal = 1 / Math.tan(fov / 2);
+        const ar = canvas.width / canvas.height;
 
         function project(p) {
-            const xp = p.x * focal / p.z;
+            const xp = p.x / ar * focal / p.z;
             const yp = p.y * focal / p.z;
             const x = (xp + 1) * canvas.width / 2;
             const y = (1 - yp) * canvas.height /2;
@@ -91,19 +117,48 @@
             ctx.fill();
         }
 
+        function drawTriangle(p1, p2, p3) {
+            ctx.beginPath();
+            ctx.moveTo(p1.x, p1.y);
+            ctx.lineTo(p2.x, p2.y);
+            ctx.lineTo(p3.x, p3.y);
+            ctx.closePath();
+            ctx.stroke();
+        }
+
         let angle = 0;
+
+        const cubePosition = new Vector3(0, 0, 1.5);
 
         function render() {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
 
             angle += 0.02;
 
-            for (const vertex of cubeVertices) {
-                const rotated = vertex.rotateX(angle).rotateY(angle).rotateZ(angle);
-                rotated.z += 1.5;
-                const {x, y} = project(rotated);
-                drawPoint(x, y);
+            // for (const vertex of cubeVertices) {
+            //     const rotated = vertex.rotateX(angle).rotateY(angle).rotateZ(angle);
+            //     rotated.z += 1.5;
+            //     const {x, y} = project(rotated);
+            //     drawPoint(x, y);
+            // }
+
+            const rotatedVertices = cubeVertices.map(vertex =>
+                vertex.rotateX(angle).rotateZ(angle).rotateY(angle).add(cubePosition)
+            );
+
+            for (let i = 0; i< cubeMesh.length; i += 3) {
+                const p1 = rotatedVertices[cubeMesh[i]];
+                const p2 = rotatedVertices[cubeMesh[i + 1]];
+                const p3 = rotatedVertices[cubeMesh[i + 2]];
+
+                drawTriangle(
+                    project(p1),
+                    project(p2),
+                    project(p3),
+
+                )
             }
+
             requestAnimationFrame(render);
         }
 
