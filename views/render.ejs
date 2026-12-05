@@ -129,9 +129,41 @@
         let angle = 0;
 
         const cubePosition = new Vector3(0, 0, 1.5);
+        const keys = {};
+        moveSpeed = 0.05;
 
         function render() {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            
+
+            window.addEventListener("keydown", (e) => {
+                keys[e.key] = true;
+            });
+
+            window.addEventListener("keyup", (e) => {
+                keys[e.key] = false;
+            });
+
+            if (keys["w"]) {
+                cubePosition.z -= moveSpeed;
+            }
+            if (keys["s"]) {
+                cubePosition.z += moveSpeed;
+            }
+            if (keys["d"]) {
+                cubePosition.x -= moveSpeed;
+            }
+            if (keys["a"]) {
+                cubePosition.x += moveSpeed;
+            }
+            if (keys[" "]) {
+                cubePosition.y -= moveSpeed;
+            }
+            if (keys["Shift"]) {
+                cubePosition.y += moveSpeed;
+            }
+            // console.log(cubePosition);
 
             angle += 0.02;
 
